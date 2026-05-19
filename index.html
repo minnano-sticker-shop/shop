@@ -110,40 +110,87 @@
     .swiper { width: 100%; margin-bottom: 40px; border-radius: 12px; overflow: hidden; }
     .swiper-slide img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; }
 
-    /* カテゴリーグリッド（全復元） */
-    .category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 30px; }
-    .category-card { border-radius: 10px; text-align: center; padding: 15px; font-weight: bold; font-size: 1em; transition: 0.3s; }
-    .category-card a { text-decoration: none; color: #fff; display: block; }
-    .category-card:hover { transform: translateY(-5px); opacity: 0.9; }
+/* カテゴリーグリッド（全復元＋最適化） */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 30px;
+}
+.category-card {
+  border-radius: 10px;
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  font-size: 1em;
+  transition: 0.3s;
+}
+.category-card a {
+  text-decoration: none;
+  color: #fff;
+  display: block;
+}
+.category-card:hover {
+  transform: translateY(-5px);
+  opacity: 0.9;
+}
 
-    /* ブランドカラー（全復元） */
-    .toyota      { background-color: #eb0a1e; }
-    .honda       { background-color: #da251d; }
-    .nissan      { background-color: #1e1e1e; }
-    .mazda       { background-color: #1d1d1d; }
-    .subaru      { background-color: #0033a0; }
-    .mitsubishi  { background-color: #e60012; }
-    .suzuki      { background-color: #e10000; }
-    .daihatsu    { background-color: #c8102e; }
-    .jdm         { background-color: #fdd835; color: #000; }
-    .euro        { background-color: #005baa; }
-    .outdoor     { background-color: #4caf50; }
-    .custom      { background-color: #6b8e23; }
-    .kei         { background-color: #ff9800; }
-    .hiace       { background-color: #607d8b; }
-    .suv         { background-color: #795548; }
-    .classic     { background-color: #9e9e9e; }
-    .kids        { background-color: #ffb6c1; color: #000; }
-    .pet         { background-color: #ffcc80; color: #000; }
-    .family      { background-color: #8bc34a; }
-    .name        { background-color: #3f51b5; }
-    .text        { background-color: #009688; }
-    .fire        { background-color: #f44336; }
-    .cute        { background-color: #e91e63; }
-    .offroad     { background-color: #4e342e; }
-    .usdm        { background-color: #2196f3; }
-    .anime       { background-color: #9c27b0; }
-    .other       { background-color: #616161; }
+/* ========================= */
+/*   ブランドカラー最適化版   */
+/* ========================= */
+
+/* 車メーカー系 */
+.toyota      { background-color: #eb0a1e; }
+.honda       { background-color: #da251d; }
+.nissan      { background-color: #1e1e1e; }
+.mazda       { background-color: #1d1d1d; }
+.subaru      { background-color: #0033a0; }
+.mitsubishi  { background-color: #e60012; }
+.suzuki      { background-color: #e10000; }
+.daihatsu    { background-color: #c8102e; }
+
+/* 車スタイル系 */
+.jdm         { background-color: #fdd835; color: #000; }
+.euro        { background-color: #005baa; }
+.usdm        { background-color: #2196f3; }
+.classic     { background-color: #9e9e9e; }
+.suv         { background-color: #795548; }
+.offroad     { background-color: #4e342e; }
+.circuit     { background-color: #d40000; } /* 走り屋・峠 */
+.bike        { background-color: #37474f; }
+.kei         { background-color: #ff9800; }
+.hiace       { background-color: #607d8b; }
+.workcar     { background-color: #455a64; } /* 仕事車 */
+
+/* アウトドア・自然系 */
+.outdoor     { background-color: #4caf50; }
+.fishing     { background-color: #0277bd; }
+.animals     { background-color: #6d4c41; }
+.mountains   { background-color: #2e7d32; } /* 日本百名山 */
+.marine      { background-color: #0288d1; }
+
+/* 生活・かわいい系 */
+.kids        { background-color: #ffb6c1; color: #000; }
+.pet         { background-color: #ffcc80; color: #000; }
+.family      { background-color: #8bc34a; }
+.cute        { background-color: #e91e63; }
+.girly       { background-color: #f48fb1; color: #000; }
+
+/* 文字・カスタム系 */
+.name        { background-color: #3f51b5; }
+.text        { background-color: #009688; }
+.custom      { background-color: #6b8e23; }
+
+/* デザイン系 */
+.fire        { background-color: #f44336; }
+.skull       { background-color: #424242; }
+.street      { background-color: #212121; }
+.minimal     { background-color: #bdbdbd; color: #000; }
+.anime       { background-color: #9c27b0; }
+
+/* その他 */
+.other       { background-color: #616161; }
+
 
     /* レスポンシブ（スマホ用） */
     @media (max-width: 600px) {
@@ -270,38 +317,65 @@
       </p>
     </section>
 
-    <section id="gallery">
-      <h2>デザイン集</h2>
-      <div class="category-grid">
-        <div class="category-card toyota"><a href="gallery-toyota.html">トヨタ系</a></div>
-        <div class="category-card honda"><a href="gallery-honda.html">ホンダ系</a></div>
-        <div class="category-card nissan"><a href="gallery-nissan.html">日産系</a></div>
-        <div class="category-card mazda"><a href="gallery-mazda.html">マツダ系</a></div>
-        <div class="category-card subaru"><a href="gallery-subaru.html">スバル系</a></div>
-        <div class="category-card mitsubishi"><a href="gallery-mitsubishi.html">三菱系</a></div>
-        <div class="category-card suzuki"><a href="gallery-suzuki.html">スズキ系</a></div>
-        <div class="category-card daihatsu"><a href="gallery-daihatsu.html">ダイハツ系</a></div>
-        <div class="category-card jdm"><a href="gallery-jdm.html">JDMスタイル</a></div>
-        <div class="category-card euro"><a href="gallery-euro.html">欧州車</a></div>
-        <div class="category-card outdoor"><a href="gallery-outdoor.html">キャンプ・アウトドア</a></div>
-        <div class="category-card custom"><a href="gallery-custom.html">カスタム文字</a></div>
-        <div class="category-card kei"><a href="gallery-kei.html">軽トラ系</a></div>
-        <div class="category-card hiace"><a href="gallery-hiace.html">ハイエース系</a></div>
-        <div class="category-card suv"><a href="gallery-suv.html">SUV・クロカン系</a></div>
-        <div class="category-card classic"><a href="gallery-classic.html">旧車・ネオクラ系</a></div>
-        <div class="category-card kids"><a href="gallery-kids.html">キッズ・ベビー系</a></div>
-        <div class="category-card pet"><a href="gallery-pet.html">ペット系</a></div>
-        <div class="category-card family"><a href="gallery-family.html">ファミリー系</a></div>
-        <div class="category-card name"><a href="gallery-name.html">名前ステッカー</a></div>
-        <div class="category-card text"><a href="gallery-text.html">文字ステッカー</a></div>
-        <div class="category-card fire"><a href="gallery-fire.html">ファイヤー・稲妻系</a></div>
-        <div class="category-card cute"><a href="gallery-cute.html">星・ハート系</a></div>
-        <div class="category-card offroad"><a href="gallery-offroad.html">オフロード系</a></div>
-        <div class="category-card usdm"><a href="gallery-usdm.html">USDM・ユーロ系</a></div>
-        <div class="category-card anime"><a href="gallery-anime.html">アニメ・ゲーム風</a></div>
-        <div class="category-card other"><a href="gallery-other.html">その他</a></div>
-      </div>
-    </section>
+<section id="gallery">
+  <h2>デザイン集</h2>
+  <div class="category-grid">
+
+    <!-- 車メーカー系 -->
+    <div class="category-card toyota"><a href="gallery-toyota.html">トヨタ系</a></div>
+    <div class="category-card honda"><a href="gallery-honda.html">ホンダ系</a></div>
+    <div class="category-card nissan"><a href="gallery-nissan.html">日産系</a></div>
+    <div class="category-card mazda"><a href="gallery-mazda.html">マツダ系</a></div>
+    <div class="category-card subaru"><a href="gallery-subaru.html">スバル系</a></div>
+    <div class="category-card mitsubishi"><a href="gallery-mitsubishi.html">三菱系</a></div>
+    <div class="category-card suzuki"><a href="gallery-suzuki.html">スズキ系</a></div>
+    <div class="category-card daihatsu"><a href="gallery-daihatsu.html">ダイハツ系</a></div>
+
+    <!-- 車スタイル系 -->
+    <div class="category-card jdm"><a href="gallery-jdm.html">JDMスタイル</a></div>
+    <div class="category-card euro"><a href="gallery-euro.html">欧州車</a></div>
+    <div class="category-card usdm"><a href="gallery-usdm.html">USDM・ユーロ系</a></div>
+    <div class="category-card classic"><a href="gallery-classic.html">旧車・ネオクラ系</a></div>
+    <div class="category-card suv"><a href="gallery-suv.html">SUV・クロカン系</a></div>
+    <div class="category-card offroad"><a href="gallery-offroad.html">オフロード系</a></div>
+    <div class="category-card circuit"><a href="gallery-circuit.html">サーキット・走り屋（峠）</a></div>
+    <div class="category-card bike"><a href="gallery-bike.html">バイク・モーターサイクル系</a></div>
+    <div class="category-card kei"><a href="gallery-kei.html">軽トラ系</a></div>
+    <div class="category-card hiace"><a href="gallery-hiace.html">ハイエース系</a></div>
+    <div class="category-card workcar"><a href="gallery-workcar.html">仕事車・商用車系</a></div>
+
+    <!-- アウトドア・自然系 -->
+    <div class="category-card outdoor"><a href="gallery-outdoor.html">キャンプ・アウトドア</a></div>
+    <div class="category-card fishing"><a href="gallery-fishing.html">釣り・フィッシング系</a></div>
+    <div class="category-card animals"><a href="gallery-animals.html">動物シルエット系</a></div>
+    <div class="category-card mountains"><a href="gallery-mountains.html">日本百名山</a></div>
+    <div class="category-card marine"><a href="gallery-marine.html">サーフ・マリン系</a></div>
+
+    <!-- 生活・かわいい系 -->
+    <div class="category-card kids"><a href="gallery-kids.html">キッズ・ベビー系</a></div>
+    <div class="category-card pet"><a href="gallery-pet.html">ペット系</a></div>
+    <div class="category-card family"><a href="gallery-family.html">ファミリー系</a></div>
+    <div class="category-card cute"><a href="gallery-cute.html">星・ハート系</a></div>
+    <div class="category-card girly"><a href="gallery-girly.html">ガーリー・フェミニン系</a></div>
+
+    <!-- 文字・カスタム系 -->
+    <div class="category-card name"><a href="gallery-name.html">名前ステッカー</a></div>
+    <div class="category-card text"><a href="gallery-text.html">文字ステッカー</a></div>
+    <div class="category-card custom"><a href="gallery-custom.html">カスタム文字</a></div>
+
+    <!-- デザイン系 -->
+    <div class="category-card fire"><a href="gallery-fire.html">ファイヤー・稲妻系</a></div>
+    <div class="category-card skull"><a href="gallery-skull.html">スカル・ダーク系</a></div>
+    <div class="category-card street"><a href="gallery-street.html">ストリート・HIPHOP系</a></div>
+    <div class="category-card minimal"><a href="gallery-minimal.html">シンプル・ミニマル系</a></div>
+    <div class="category-card anime"><a href="gallery-anime.html">アニメ・ゲーム風</a></div>
+
+    <!-- その他 -->
+    <div class="category-card other"><a href="gallery-other.html">その他</a></div>
+
+  </div>
+</section>
+
 
     <section id="order">
       <h2>オーダーメイドについて</h2>
